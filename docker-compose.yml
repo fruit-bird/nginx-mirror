@@ -1,0 +1,12 @@
+services:
+  ibm-rss-proxy:
+    build: .
+    container_name: ibm-rss-proxy
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    develop:
+      watch:
+        - path: ./nginx.conf
+          action: rebuild
+          target: /etc/nginx/conf.d/ibm-rss.conf
